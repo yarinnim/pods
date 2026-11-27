@@ -10,7 +10,9 @@ export HOST_HTTP_PORT=${HOST_HTTP_PORT}
 export HOST_HTTPS_PORT=${HOST_HTTPS_PORT}
 export LOG_PATH=${LOG_PATH}
 export CONF_PATH=${CONF_PATH}
+export WEB_ROOT=${WEB_ROOT}
 
+mkdir -p ${WEB_ROOT}
 cp -rfv conf.d ${CONF_PATH}/.
 cp -rfv sites ${CONF_PATH}/.
 cp -rfv certs ${CONF_PATH}/.

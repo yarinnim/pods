@@ -20,3 +20,8 @@
 /browserless/.env
 /postgres/.env-pgadmin.example.swp
 /postgres/.env-pgadmin
+/databasus/.env
+/openvpn/.env
+/host-utils/lazygit
+/host-utils/lazygit.tar.gz
+/browserless/test.sql
