@@ -4,9 +4,9 @@ set -e
 source ./.env
 
 ./verification-agent start \
-  --databasus-host=https://databasus.korconex.com \
-  --agent-id=66bfb055-e5e8-4d2f-91a3-0ffa3fce933a \
-  --token=<YOUR_AGENT_TOKEN> \
+  --databasus-host=${DATABASUS_URL} \
+  --agent-id=${VERIFICATION_AGENT_ID} \
+  --token=${VERIFICATION_AGENT_TOKEN} \
   --max-cpu=2 \
   --max-ram-mb=2048 \
   --max-disk-gb=20 \

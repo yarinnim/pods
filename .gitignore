@@ -25,3 +25,7 @@
 /host-utils/lazygit
 /host-utils/lazygit.tar.gz
 /browserless/test.sql
+/databasus/databasus-verification.daemon.log
+/databasus/databasus-verification.json
+/databasus/databasus-verification.log
+/.access.md.swp

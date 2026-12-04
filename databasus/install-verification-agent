@@ -1,6 +1,8 @@
 #! /usr/bin/bash
 
 set -e
+source ./.env
 
-curl -L -o verification-agent "https://databasus.korconex.com/api/v1/system/verification-agent?arch=amd64" \
+
+curl -L -o verification-agent "${DATABASUS_URL}/api/v1/system/verification-agent?arch=amd64" \
   && chmod +x verification-agent
