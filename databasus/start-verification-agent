@@ -7,7 +7,7 @@ source ./.env
   --databasus-host=${DATABASUS_URL} \
   --agent-id=${VERIFICATION_AGENT_ID} \
   --token=${VERIFICATION_AGENT_TOKEN} \
-  --max-cpu=2 \
-  --max-ram-mb=2048 \
-  --max-disk-gb=20 \
-  --max-concurrent-jobs=1
+  --max-cpu=${VERIFICATION_AGENT_MAX_CPU} \
+  --max-ram-mb=${VERIFICATION_AGENT_MAX_RAM} \
+  --max-disk-gb=${VERIFICATION_AGENT_MAX_DISK} \
+  --max-concurrent-jobs=${VERIFICATION_AGENT_MAX_CONCURRENT_JOBS}
