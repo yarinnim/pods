@@ -47,6 +47,12 @@ as the following:
 $> sudo docker exec -it CONTAINER_ID sh
 $> chown -R www-data:www-data storage bootstrap/cache
 $> chmod -R 755 storage bootstrap/cache
+
+$> composer install
+
+$> php artisan config:clear
+$> php artisan cache:clear
+$> php artisan view:clear
 ```
 
 ## Check List
