@@ -1,0 +1,25 @@
+# Public URL of the dashboard. Used for generated links.
+# PROJECT_URL=https://portabase.korconex.com
+PROJECT_URL=http://portabase.korconex.loc
+PROJECT_NAME=Portabase
+PORTABASE_PORT=8887
+TZ=UTC
+
+# Encrypts sensitive data and agent traffic. Do not change after first start.
+PROJECT_SECRET=bd6035f1f2433f04d3c6faca6a3499c339880c06ddd2e625cf7ec1b2e274e828
+
+# Trust X-Forwarded-* when the dashboard is behind the nginx proxy.
+TUSD_BEHIND_PROXY=true
+
+PORTABASE_DATA_PATH=/var/data/portabase
+
+# Existing common stack: service common_postgresql on network common_backend.
+# @ in the password is written as %40 so it stays intact inside DATABASE_URL.
+POSTGRES_USER=admin
+POSTGRES_PASSWORD=admin%40Secret1
+POSTGRES_HOST=common_postgresql
+POSTGRES_PORT=5432
+POSTGRES_DB=portabase
+
+# Edge Key from the MSSQL agent page. The agent container starts once this is set.
+MSSQL_AGENT_EDGE_KEY=eyJzZXJ2ZXJVcmwiOiJodHRwOi8vcG9ydGFiYXNlLmtvcmNvbmV4LmxvYyIsImFnZW50SWQiOiI3MmQzYTE5Yi1lNDhmLTRjYTMtYjJjOS1kYjhhNGM3NWM1MWIiLCJtYXN0ZXJLZXlCNjQiOiJ3THFpRnlJTFpUelZabHRGU3RMWjI2c2Y4ODVtdmhwY3JNdjN0S1AveDNRPSJ9

@@ -1,0 +1,48 @@
+networks:
+  portabase:
+    driver: overlay
+  common_backend:
+    external: true
+
+services:
+  portabase:
+    image: portabase/portabase:latest
+    networks:
+      - portabase
+      - common_backend
+    ports:
+      - "${PORTABASE_PORT}:80"
+    environment:
+      - TZ=${TZ}
+      - PROJECT_URL=${PROJECT_URL}
+      - PROJECT_NAME=${PROJECT_NAME}
+      - PROJECT_SECRET=${PROJECT_SECRET}
+      - TUSD_BEHIND_PROXY=${TUSD_BEHIND_PROXY}
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}?schema=public
+    volumes:
+      - ${PORTABASE_DATA_PATH}:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    deploy:
+      restart_policy:
+        condition: any
+
+  mssql-agent:
+    image: portabase/agent:latest
+    networks:
+      - common_backend
+    environment:
+      - TZ=${TZ}
+      - EDGE_KEY=${MSSQL_AGENT_EDGE_KEY}
+    extra_hosts:
+      - "portabase.korconex.loc:host-gateway"
+      - "portabase.korconex.com:host-gateway"
+    volumes:
+      - ${PORTABASE_DATA_PATH}/mssql-agent:/data
+    deploy:
+      restart_policy:
+        condition: any
