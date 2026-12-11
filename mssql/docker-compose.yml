@@ -1,0 +1,63 @@
+version: "3.9"
+
+x-default-opts: &default-opts
+  logging:
+    options:
+      max-size: "100m"
+
+networks:
+  mssql:
+    driver: overlay
+  backend:
+    driver: overlay
+
+services:
+  mssql:
+    <<: *default-opts
+    image: ${MSSQL_IMAGE}
+    hostname: mssql
+    environment:
+      - ACCEPT_EULA=${ACCEPT_EULA}
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD}
+      - MSSQL_PID=${MSSQL_PID}
+      - MSSQL_AGENT_ENABLED=${MSSQL_AGENT_ENABLED}
+      - MSSQL_MEMORY_LIMIT_MB=${MSSQL_MEMORY_LIMIT_MB}
+    ports:
+      - "${MSSQL_PORT}:1433"
+    volumes:
+      - ${MSSQL_DATA_PATH}:/var/opt/mssql
+    networks:
+      - backend
+      - mssql
+    # Let the engine checkpoint before Swarm sends SIGKILL.
+    stop_grace_period: 2m
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -Q "SELECT 1" -o /dev/null'
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+    deploy:
+      mode: replicated
+      # One writer. Do not scale this service.
+      replicas: 1
+      update_config:
+        parallelism: 1
+        order: stop-first
+        failure_action: rollback
+        delay: 10s
+        monitor: 120s
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+      restart_policy:
+        condition: any
+        delay: 5s
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: ${MSSQL_MEMORY_LIMIT}
+        reservations:
+          memory: ${MSSQL_MEMORY_RESERVATION}

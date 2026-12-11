@@ -1,0 +1,13 @@
+MSSQL_IMAGE=mcr.microsoft.com/mssql/server:2025-latest
+ACCEPT_EULA=Y
+MSSQL_SA_PASSWORD=admin@Secret1
+MSSQL_PID=Express
+# Express does not include SQL Server Agent.
+MSSQL_AGENT_ENABLED=false
+# Engine cap. Express allows at most 1410 MB. Container cgroup below must stay at 2G.
+MSSQL_MEMORY_LIMIT_MB=1410
+MSSQL_PORT=1433
+MSSQL_DATA_PATH=/var/data/mssql
+# sqlservr refuses to start below 2G.
+MSSQL_MEMORY_LIMIT=2G
+MSSQL_MEMORY_RESERVATION=2G
