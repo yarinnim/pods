@@ -22,7 +22,7 @@ file first. The required information for the deployment are:
 The following is the environment content of `.env` file as an example:
 
 ```bash
-POSTGRES_IMAGE=postgres:18.1-alpine
+POSTGRES_IMAGE=postgres:19.0-alpine
 POSTGRES_PORT=5432
 POSTGRES_USER=admin
 POSTGRES_PASSWORD=admin@Secret1
@@ -31,6 +31,12 @@ POSTGRES_VOLUME_PATH=/var/data/postgresql
 POSTGRES_ARCHIVE_PATH=/var/data/postgresql-archive
 POSTGRES_DUMP_PATH=./dump
 ```
+
+PostgreSQL 19 keeps the same volume mount as 18: `POSTGRES_VOLUME_PATH` is
+mounted at `/var/lib/postgresql`. The server reads and writes the cluster at
+`/var/lib/postgresql/19/docker`. A volume that already holds an 18 cluster
+under `18/docker` is left in place; 19 starts a new cluster in `19/docker`
+and does not read the 18 files.
 
 ## Replication
 
@@ -82,7 +88,7 @@ the WAL (Write-Ahead Log) and Archiving. The following is to enable the WAL
 and archiving mode (`postgresql.conf`):
 
 ```bash
-# /var/lib/postgresql/18/docker/postgresql.conf
+# /var/lib/postgresql/19/docker/postgresql.conf
 wal_level = replica
 max_wal_senders = 3
 archive_mode = on
@@ -145,7 +151,7 @@ will effect the starting up the postgresql service.
 
 ```bash
 # .env-standby
-POSTGRES_IMAGE=postgres:18.1-alpine
+POSTGRES_IMAGE=postgres:19.0-alpine
 POSTGRES_PORT=5433
 POSTGRES_VOLUME_PATH=/var/data/postgresql-standby # 0777
 POSTGRES_ARCHIVE_PATH=/var/data/postgresql-standby-archive
@@ -183,7 +189,7 @@ and stream it. In our case, we use need to login into docker container and strea
 - ``PRIMARY_INSTANCE_HOST``: Host of *primary* instance (``common_postgres``).
 - ``PRIMARY_INSTANCE_PORT``: Host port of the *primary* instance (`5432`).
 - ``PRIMARY_REPLICA_USER``: User at the *primary* instance with `replication` privilege (``user_replica``).
-- ``DATA_PATH``: The database location to be streamed to (`/var/lib/postgresql/18/docker`).
+- ``DATA_PATH``: The database location to be streamed to (`/var/lib/postgresql/19/docker`).
 
 ```bash
 # Get into the docker container of the standby instance

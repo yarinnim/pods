@@ -1,4 +1,14 @@
 #!/bin/bash
 
 source .env
-pg_basebackup --host=${PRIMARY_HOST} -p 5432 -U${REPLICA_USER} -D /var/lib/postgresql/18/docker -Fp -Xs -R
+
+# Official images for PostgreSQL 18+ keep the cluster at
+# /var/lib/postgresql/<major>/docker (19 -> /var/lib/postgresql/19/docker).
+PG_MAJOR=$(printf '%s\n' "${POSTGRES_IMAGE}" | sed -n 's/.*:\([0-9][0-9]*\).*/\1/p')
+if [ -z "${PG_MAJOR}" ]; then
+  echo "[ERROR] Could not read the PostgreSQL major version from POSTGRES_IMAGE (${POSTGRES_IMAGE})."
+  exit 1
+fi
+
+pg_basebackup --host=${PRIMARY_HOST} -p 5432 -U${REPLICA_USER} \
+  -D "/var/lib/postgresql/${PG_MAJOR}/docker" -Fp -Xs -R

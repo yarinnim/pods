@@ -13,6 +13,8 @@ services:
   {SERVICE_NAME}:
     image: ${POSTGRES_IMAGE}
     volumes:
+      # PostgreSQL 18 and 19 store the cluster at /var/lib/postgresql/<major>/docker.
+      # PostgreSQL 19 uses /var/lib/postgresql/19/docker. Mount the parent directory.
       - ${POSTGRES_VOLUME_PATH}:/var/lib/postgresql
       - ${POSTGRES_ARCHIVE_PATH}:/mnt/server/archive
       - ${POSTGRES_DUMP_PATH}:/mnt/dump
