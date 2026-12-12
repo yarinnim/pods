@@ -38,7 +38,7 @@ services:
       interval: 10s
       timeout: 10s
       retries: 10
-      start_period: 90s
+      start_period: 180s
     deploy:
       mode: replicated
       # One writer. Do not scale this service.
@@ -48,7 +48,7 @@ services:
         order: stop-first
         failure_action: rollback
         delay: 10s
-        monitor: 120s
+        monitor: 180s
       rollback_config:
         parallelism: 1
         order: stop-first

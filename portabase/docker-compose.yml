@@ -9,9 +9,8 @@ services:
     image: portabase/portabase:latest
     networks:
       portabase:
-      # The agent Edge Key calls http://portabase.korconex.loc. That name has
-      # to resolve to this service on the shared network. host-gateway is not
-      # reachable from the overlay network, so the agent never checks in.
+      # The agent calls http://common_portabase. These names cover an Edge Key
+      # that still uses the public hostname. The app speaks HTTP on port 80.
       common_backend:
         aliases:
           - portabase.korconex.loc

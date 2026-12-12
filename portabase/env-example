@@ -1,6 +1,6 @@
 # Public URL of the dashboard. Used for generated links.
 # PROJECT_URL=https://portabase.korconex.com
-PROJECT_URL=http://portabase.korconex.loc
+PROJECT_URL=https://portabase.korconex.com
 PROJECT_NAME=Portabase
 PORTABASE_PORT=8887
 TZ=UTC
@@ -22,4 +22,4 @@ POSTGRES_PORT=5432
 POSTGRES_DB=portabase
 
 # Edge Key from the MSSQL agent page. The agent container starts once this is set.
-MSSQL_AGENT_EDGE_KEY=eyJzZXJ2ZXJVcmwiOiJodHRwOi8vcG9ydGFiYXNlLmtvcmNvbmV4LmxvYyIsImFnZW50SWQiOiI3MmQzYTE5Yi1lNDhmLTRjYTMtYjJjOS1kYjhhNGM3NWM1MWIiLCJtYXN0ZXJLZXlCNjQiOiJ3THFpRnlJTFpUelZabHRGU3RMWjI2c2Y4ODVtdmhwY3JNdjN0S1AveDNRPSJ9
+MSSQL_AGENT_EDGE_KEY=eyJzZXJ2ZXJVcmwiOiJodHRwOi8vY29tbW9uX3BvcnRhYmFzZSIsImFnZW50SWQiOiI3MmQzYTE5Yi1lNDhmLTRjYTMtYjJjOS1kYjhhNGM3NWM1MWIiLCJtYXN0ZXJLZXlCNjQiOiJ3THFpRnlJTFpUelZabHRGU3RMWjI2c2Y4ODVtdmhwY3JNdjN0S1AveDNRPSJ9

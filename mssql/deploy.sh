@@ -4,10 +4,12 @@ set -e
 
 source ./.env
 
-mkdir -p "${MSSQL_DATA_PATH}"
-# The 2025 image runs sqlservr as uid 10001 and will not create this directory itself.
-chown 10001:0 "${MSSQL_DATA_PATH}"
-chmod 770 "${MSSQL_DATA_PATH}"
+# mssql.conf names these paths, and first start does not create them.
+mkdir -p \
+  "${MSSQL_DATA_PATH}/data" \
+  "${MSSQL_DATA_PATH}/log" \
+  "${MSSQL_DATA_PATH}/secrets" \
+  "${MSSQL_DATA_PATH}/backup"
 
 if [ ! -f ./mssql.conf ]; then
   echo "[ERROR] SQL Server config not found: ./mssql.conf" >&2
@@ -20,7 +22,10 @@ if [ -f "${MSSQL_DATA_PATH}/mssql.conf" ]; then
 else
   cp ./mssql.conf "${MSSQL_DATA_PATH}/mssql.conf"
 fi
-chown 10001:0 "${MSSQL_DATA_PATH}/mssql.conf"
+
+# The 2025 image runs sqlservr as uid 10001.
+chown -R 10001:0 "${MSSQL_DATA_PATH}"
+find "${MSSQL_DATA_PATH}" -type d -exec chmod 755 {} \;
 chmod 660 "${MSSQL_DATA_PATH}/mssql.conf"
 
 export ACCEPT_EULA=${ACCEPT_EULA}
@@ -42,3 +47,23 @@ docker stack deploy --with-registry-auth \
   --resolve-image=always \
   --detach=true \
   --compose-file docker-compose.yml common
+
+echo "[INFO] Waiting for the system database..."
+master="${MSSQL_DATA_PATH}/data/master.mdf"
+ready=0
+for _ in $(seq 1 36); do
+  if [ -f "${master}" ]; then
+    ready=1
+    break
+  fi
+  sleep 5
+done
+
+if [ "${ready}" -ne 1 ]; then
+  echo "[ERROR] SQL Server did not create ${master}" >&2
+  docker service ps common_mssql --no-trunc || true
+  docker service logs common_mssql --tail 50 || true
+  exit 1
+fi
+
+echo "[INFO] System database created: ${master}"
