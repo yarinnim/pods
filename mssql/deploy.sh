@@ -34,6 +34,7 @@ export MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD}
 export MSSQL_PID=${MSSQL_PID}
 export MSSQL_AGENT_ENABLED=${MSSQL_AGENT_ENABLED}
 export MSSQL_MEMORY_LIMIT_MB=${MSSQL_MEMORY_LIMIT_MB}
+export MSSQL_CPU_LIMIT=${MSSQL_CPU_LIMIT}
 export MSSQL_PORT=${MSSQL_PORT}
 export MSSQL_DATA_PATH=${MSSQL_DATA_PATH}
 export MSSQL_MEMORY_LIMIT=${MSSQL_MEMORY_LIMIT}
@@ -48,13 +49,17 @@ docker stack deploy --with-registry-auth \
   --detach=true \
   --compose-file docker-compose.yml common
 
-echo "[INFO] Waiting for the system database..."
+echo "[INFO] Waiting for the system database (up to 5 minutes)..."
 master="${MSSQL_DATA_PATH}/data/master.mdf"
 ready=0
-for _ in $(seq 1 36); do
+for i in $(seq 1 60); do
   if [ -f "${master}" ]; then
     ready=1
     break
+  fi
+  if [ $((i % 3)) -eq 0 ]; then
+    echo "[INFO] Still waiting ($((i * 5))s). Latest task:"
+    docker service ps common_mssql --format 'table {{.Name}}\t{{.CurrentState}}\t{{.Error}}' 2>/dev/null | head -4 || true
   fi
   sleep 5
 done

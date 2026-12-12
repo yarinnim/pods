@@ -57,7 +57,7 @@ services:
         delay: 5s
       resources:
         limits:
-          cpus: "2.0"
+          cpus: "${MSSQL_CPU_LIMIT}"
           memory: ${MSSQL_MEMORY_LIMIT}
         reservations:
           memory: ${MSSQL_MEMORY_RESERVATION}

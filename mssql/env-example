@@ -4,10 +4,11 @@ MSSQL_SA_PASSWORD=admin@Secret1
 MSSQL_PID=Express
 # Express does not include SQL Server Agent.
 MSSQL_AGENT_ENABLED=false
-# Engine cap. Express allows at most 1410 MB.
-MSSQL_MEMORY_LIMIT_MB=1410
+# Minimum that lets sqlservr start. Express still caps the buffer pool near 1410 MB.
+MSSQL_MEMORY_LIMIT_MB=2048
+MSSQL_CPU_LIMIT=1.5
 MSSQL_PORT=1433
 MSSQL_DATA_PATH=/var/data/mssql
-# Container cgroup. A flat 2G limit makes sqlservr exit before it writes the system databases.
-MSSQL_MEMORY_LIMIT=4G
-MSSQL_MEMORY_RESERVATION=2G
+# Host has 4G. Leave about 1G for the OS; the cgroup must stay above MSSQL_MEMORY_LIMIT_MB.
+MSSQL_MEMORY_LIMIT=3G
+MSSQL_MEMORY_RESERVATION=1G
