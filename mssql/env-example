@@ -10,12 +10,16 @@ MSSQL_DATA_PATH=/var/data/mssql
 # MSSQL_USER=sa
 # MSSQL_SA_PASSWORD=admin@Secret1
 
-# Backup Dev Database
-MSSQL_HOST=159.223.62.49
-MSSQL_PORT=1444
-MSSQL_USER=ts.demo
-# Single quotes keep $ in the password. Unquoted, bash treats $Demo as a variable.
-MSSQL_PASSWORD='T$Demo@Ts!2025D'
+# Backup/Depploy Configuration
+# MSSQL_HOST=159.223.62.49
+# MSSQL_PORT=1444
+# MSSQL_USER=ts.demo
+# MSSQL_PASSWORD='T$Demo@Ts!2025D'
+
+MSSQL_HOST=db-dev-new
+MSSQL_PORT=1433
+MSSQL_USER=admin
+MSSQL_PASSWORD=@dm!n@Secret1
 
 # Download the .bak that SQL Server writes on MSSQL_HOST.
 MSSQL_SSH_PORT=22
