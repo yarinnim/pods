@@ -1,14 +1,34 @@
 MSSQL_IMAGE=mcr.microsoft.com/mssql/server:2025-latest
 ACCEPT_EULA=Y
-MSSQL_SA_PASSWORD=admin@Secret1
 MSSQL_PID=Express
-# Express does not include SQL Server Agent.
-MSSQL_AGENT_ENABLED=false
-# Minimum that lets sqlservr start. Express still caps the buffer pool near 1410 MB.
+MSSQL_AGENT_ENABLED=false # Express does not include SQL Server Agent.
+MSSQL_DATA_PATH=/var/data/mssql
+
+# Deployment
+# MSSQL_HOST=127.0.0.1
+# MSSQL_PORT=1433
+# MSSQL_USER=sa
+# MSSQL_SA_PASSWORD=admin@Secret1
+
+# Backup Dev Database
+MSSQL_HOST=159.223.62.49
+MSSQL_PORT=1444
+MSSQL_USER=ts.demo
+# Single quotes keep $ in the password. Unquoted, bash treats $Demo as a variable.
+MSSQL_PASSWORD='T$Demo@Ts!2025D'
+
+# Download the .bak that SQL Server writes on MSSQL_HOST.
+MSSQL_SSH_PORT=22
+MSSQL_SSH_USER=ubuntu
+# Path on the SSH host. Use the host directory mounted at /var/opt/mssql/backup when SQL Server runs in Docker.
+MSSQL_REMOTE_BACKUP_PATH=/mnt/volume_db_dev_01/mssql-backup/SMS_PT_Next
+
+# Minimum that lets sqlservr start.
+# Express still caps the buffer pool near 1410 MB.
 MSSQL_MEMORY_LIMIT_MB=2048
 MSSQL_CPU_LIMIT=1.5
-MSSQL_PORT=1433
-MSSQL_DATA_PATH=/var/data/mssql
-# Host has 4G. Leave about 1G for the OS; the cgroup must stay above MSSQL_MEMORY_LIMIT_MB.
+
+# Host has 4G. Leave about 1G for the OS;
+# the cgroup must stay above MSSQL_MEMORY_LIMIT_MB.
 MSSQL_MEMORY_LIMIT=3G
 MSSQL_MEMORY_RESERVATION=1G

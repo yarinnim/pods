@@ -1,6 +1,6 @@
 # Public URL of the dashboard. Used for generated links.
 # PROJECT_URL=https://portabase.korconex.com
-PROJECT_URL=https://portabase.korconex.com
+PROJECT_URL=http://portabase.korconex.loc
 PROJECT_NAME=Portabase
 PORTABASE_PORT=8887
 TZ=UTC

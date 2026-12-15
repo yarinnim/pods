@@ -2,13 +2,26 @@
 
 set -e
 
-cd "$(dirname "$0")"
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+cd "${SCRIPT_DIR}"
 
 if [ "$(id -u)" -ne 0 ]; then
-  exec sudo -- "$0" "$@"
+  exec sudo -- "${SCRIPT_DIR}/restore.sh" "$@"
 fi
 
-source ./.env
+if [ ! -f "${SCRIPT_DIR}/.env" ]; then
+  echo "[ERROR] Missing ${SCRIPT_DIR}/.env" >&2
+  exit 1
+fi
+# shellcheck disable=SC1091
+source "${SCRIPT_DIR}/.env"
+
+for var in MSSQL_HOST MSSQL_PORT MSSQL_USER MSSQL_PASSWORD MSSQL_DATA_PATH; do
+  if [ -z "${!var}" ]; then
+    echo "[ERROR] ${var} is not set in ${SCRIPT_DIR}/.env" >&2
+    exit 1
+  fi
+done
 
 SQLCMD=/opt/mssql-tools18/bin/sqlcmd
 if [ ! -x "${SQLCMD}" ]; then
@@ -31,12 +44,12 @@ sql_literal() {
 }
 
 query() {
-  SQLCMDPASSWORD="${MSSQL_SA_PASSWORD}" "${SQLCMD}" \
-    -S "127.0.0.1,${MSSQL_PORT}" -U sa -C -b -x -r1 -h -1 -W -s "|" -w 65535 -y 0 \
+  SQLCMDPASSWORD="${MSSQL_PASSWORD}" "${SQLCMD}" \
+    -S "${MSSQL_HOST},${MSSQL_PORT}" -U "${MSSQL_USER}" -C -b -x -r1 -h -1 -s "|" -w 65535 -y 4000 \
     -Q "SET NOCOUNT ON; $1"
 }
 
-mapfile -t files < <(find "${BACKUP_DIR}" -maxdepth 1 -type f -name '*.zip' | sort -r)
+mapfile -t files < <(find "${BACKUP_DIR}" -mindepth 1 -maxdepth 2 -type f -name '*.zip' | sort -r)
 if [ "${#files[@]}" -eq 0 ]; then
   echo "[INFO] No backup files in ${BACKUP_DIR}"
   exit 0
@@ -46,7 +59,7 @@ echo "Backup folder: ${BACKUP_DIR}"
 i=1
 for f in "${files[@]}"; do
   size=$(du -h "${f}" | awk '{print $1}')
-  printf '  %d) %s (%s)\n' "${i}" "$(basename "${f}")" "${size}"
+  printf '  %d) %s (%s)\n' "${i}" "${f#"${BACKUP_DIR}/"}" "${size}"
   i=$((i + 1))
 done
 
@@ -106,6 +119,7 @@ filelist=$(query "RESTORE FILELISTONLY FROM DISK = N'${disk_sql}';")
 moves=""
 data_n=0
 while IFS='|' read -r logical _physical type _; do
+  logical=$(printf '%s' "${logical}" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
   [ -z "${logical}" ] && continue
   type=$(printf '%s' "${type}" | tr -d '[:space:]')
   safe_logical=$(printf '%s' "${logical}" | tr -c 'A-Za-z0-9._-' '_')
@@ -140,8 +154,8 @@ fi
 
 echo "[INFO] Restoring ${db}..."
 set +e
-SQLCMDPASSWORD="${MSSQL_SA_PASSWORD}" "${SQLCMD}" \
-  -S "127.0.0.1,${MSSQL_PORT}" -U sa -C -b -x \
+SQLCMDPASSWORD="${MSSQL_PASSWORD}" "${SQLCMD}" \
+  -S "${MSSQL_HOST},${MSSQL_PORT}" -U "${MSSQL_USER}" -C -b -x \
   -Q "SET NOCOUNT ON;
 IF DB_ID(N'${db_sql}') IS NOT NULL
   ALTER DATABASE [${db_ident}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
