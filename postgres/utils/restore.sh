@@ -11,7 +11,7 @@ fi
 
 echo "[INFO] Restoring a dump file ${POSTGRES_RESTORE_FILE}"
 export PGPASSWORD="${POSTGRES_PASSWORD}"
-psql --host=${POSTRES_HOST} --port=${POSTRES_PORT} \
+psql --host=${POSTGRES_HOST} --port=${POSTGRES_PORT} \
   --username=${POSTGRES_USER} --dbname=${POSTGRES_DB} \
   < ${POSTGRES_RESTORE_FILE}
 echo "[INFO] Restore completed"

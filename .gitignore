@@ -31,3 +31,4 @@
 /.access.md.swp
 /mssql/.env
 /mssql/backup
+/mssql/.restore.sh.swp
