@@ -35,3 +35,5 @@
 /postgres/backup
 /postgres/utils/.env-example.swp
 /postgres/utils/.env
+/databasus/databasus-verification.lock
+/host-utils/create-ubuntu-user.sh
