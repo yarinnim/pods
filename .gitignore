@@ -32,3 +32,6 @@
 /mssql/.env
 /mssql/backup
 /mssql/.restore.sh.swp
+/postgres/backup
+/postgres/utils/.env-example.swp
+/postgres/utils/.env

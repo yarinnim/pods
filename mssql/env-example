@@ -18,14 +18,14 @@ MSSQL_DATA_PATH=/var/data/mssql
 
 MSSQL_HOST=db-dev-new
 MSSQL_PORT=1433
-MSSQL_USER=admin
-MSSQL_PASSWORD=@dm!n@Secret1
+MSSQL_USER=sa
+MSSQL_PASSWORD=admin@Secret1
 
 # Download the .bak that SQL Server writes on MSSQL_HOST.
 MSSQL_SSH_PORT=22
 MSSQL_SSH_USER=ubuntu
 # Path on the SSH host. Use the host directory mounted at /var/opt/mssql/backup when SQL Server runs in Docker.
-MSSQL_REMOTE_BACKUP_PATH=/mnt/volume_db_dev_01/mssql-backup/SMS_PT_Next
+# MSSQL_REMOTE_BACKUP_PATH=/mnt/volume_db_dev_01/mssql-backup/SMS_PT_Next
 
 # Minimum that lets sqlservr start.
 # Express still caps the buffer pool near 1410 MB.
