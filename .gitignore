@@ -37,3 +37,4 @@
 /postgres/utils/.env
 /databasus/databasus-verification.lock
 /host-utils/create-ubuntu-user.sh
+/postgres/tmp-docker-compose.yml

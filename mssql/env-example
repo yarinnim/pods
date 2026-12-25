@@ -16,7 +16,7 @@ MSSQL_DATA_PATH=/var/data/mssql
 # MSSQL_USER=ts.demo
 # MSSQL_PASSWORD='T$Demo@Ts!2025D'
 
-MSSQL_HOST=db-dev-new
+MSSQL_HOST=db-dev
 MSSQL_PORT=1433
 MSSQL_USER=sa
 MSSQL_PASSWORD=admin@Secret1

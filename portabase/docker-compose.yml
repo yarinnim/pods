@@ -36,15 +36,16 @@ services:
       restart_policy:
         condition: any
 
-  portabase-mssql-agent:
+  portabase-agent:
     image: portabase/agent:latest
     networks:
+      - portabase
       - common_backend
     environment:
       - TZ=${TZ}
       - EDGE_KEY=${MSSQL_AGENT_EDGE_KEY}
     volumes:
-      - ${PORTABASE_DATA_PATH}/mssql-agent:/data
+      - ${PORTABASE_AGENT_PATH}:/data
     deploy:
       restart_policy:
         condition: any
