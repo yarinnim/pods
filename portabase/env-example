@@ -12,7 +12,6 @@ PROJECT_SECRET=bd6035f1f2433f04d3c6faca6a3499c339880c06ddd2e625cf7ec1b2e274e828
 TUSD_BEHIND_PROXY=true
 
 PORTABASE_DATA_PATH=/var/data/portabase
-PORTABASE_AGENT_PATH=/var/data/portabase-agent
 
 # Existing common stack: service common_postgresql on network common_backend.
 # @ in the password is written as %40 so it stays intact inside DATABASE_URL.
@@ -21,6 +20,3 @@ POSTGRES_PASSWORD=admin%40Secret1
 POSTGRES_HOST=common_postgresql
 POSTGRES_PORT=5432
 POSTGRES_DB=portabase_local
-
-# Edge Key from the MSSQL agent page. The agent container starts once this is set.
-MSSQL_AGENT_EDGE_KEY=eyJzZXJ2ZXJVcmwiOiJodHRwOi8vY29tbW9uX3BvcnRhYmFzZSIsImFnZW50SWQiOiI3MmQzYTE5Yi1lNDhmLTRjYTMtYjJjOS1kYjhhNGM3NWM1MWIiLCJtYXN0ZXJLZXlCNjQiOiJ3THFpRnlJTFpUelZabHRGU3RMWjI2c2Y4ODVtdmhwY3JNdjN0S1AveDNRPSJ9

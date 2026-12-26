@@ -1,0 +1,8 @@
+TZ=UTC
+PORTABASE_AGENT_PATH=/var/data/portabase-agent
+
+# Host folder where SQL Server writes .bak files. Mounted at the same path in the agent.
+MSSQL_BACKUP_PATH=/var/opt/mssql/backup
+
+# Edge Key from the agent page in the dashboard.
+AGENT_EDGE_KEY=

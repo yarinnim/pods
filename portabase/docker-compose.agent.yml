@@ -1,0 +1,18 @@
+networks:
+  common_backend:
+    external: true
+
+services:
+  portabase-agent:
+    image: portabase/agent:latest
+    networks:
+      - common_backend
+    environment:
+      - TZ=${TZ}
+      - EDGE_KEY=${AGENT_EDGE_KEY}
+    volumes:
+      - ${PORTABASE_AGENT_PATH}:/data
+      - ${MSSQL_BACKUP_PATH}:/var/opt/mssql/backup
+    deploy:
+      restart_policy:
+        condition: any
