@@ -16,5 +16,4 @@ mkdir -p "${MSSQL_BACKUP_PATH}"
 echo "[INFO] Deploying agent as stack..."
 docker stack deploy --with-registry-auth \
   --resolve-image=always \
-  --detach=true \
   --compose-file docker-compose.agent.yml portabase-agent

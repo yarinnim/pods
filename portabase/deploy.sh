@@ -23,5 +23,4 @@ export POSTGRES_DB=${POSTGRES_DB}
 echo "[INFO] Deploying dashboard as stack..."
 docker stack deploy --with-registry-auth \
   --resolve-image=always \
-  --detach=true \
   --compose-file docker-compose.yml common
