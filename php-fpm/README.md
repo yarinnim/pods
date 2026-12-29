@@ -40,16 +40,21 @@ How it works, the request is handled by Nginx and Nginx forward the request to P
 the requested script file. So, we need to make sure the project folder is mounted at the nginx
 and PHP-FPM service.
 
-After the service up and running, you need get into the container and change the permission
-as the following:
+On start, `/var/www` is set to `www-data:www-data`, and `bootstrap/cache` and
+`storage` are set to mode `755`.
 
 ```bash
 $> sudo docker exec -it CONTAINER_ID sh
-$> chown -R www-data:www-data storage bootstrap/cache
+
+# Optional if the owner and mode does not 
+# belong to the www-data and 7555
+$> chown -R www-data:www-data /var/www
 $> chmod -R 755 storage bootstrap/cache
 
+# Install the package
 $> composer install
 
+# Refresh the configuration
 $> php artisan config:clear
 $> php artisan cache:clear
 $> php artisan view:clear

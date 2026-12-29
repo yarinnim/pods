@@ -26,5 +26,7 @@ RUN chmod +x /usr/local/bin/worker-entrypoint
 
 WORKDIR /var/www
 
-# php-fpm and the background worker are both children of supervisord.
-CMD ["/usr/bin/supervisord", "-n", "-c", "/etc/supervisord.conf"]
+# php-fpm and the queue worker run as www-data.
+CMD chown -R www-data:www-data /var/www \
+  && chmod -R 755 /var/www/bootstrap/cache /var/www/storage \
+  && exec /usr/bin/supervisord -n -c /etc/supervisord.conf
