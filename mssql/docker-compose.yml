@@ -26,6 +26,8 @@ services:
       - "${MSSQL_PORT}:1433"
     volumes:
       - ${MSSQL_DATA_PATH}:/var/opt/mssql
+      - ./.env:/var/opt/mssql/.env
+      - ./utils:/var/opt/mssql/utils
     networks:
       - backend
       - mssql
