@@ -4,6 +4,11 @@ set -e
 
 source ./.env
 
+if [ -z "${MSSQL_SA_PASSWORD}" ]; then
+  echo "[ERROR] MSSQL_SA_PASSWORD is not set in .env" >&2
+  exit 1
+fi
+
 # mssql.conf names these paths, and first start does not create them.
 mkdir -p \
   "${MSSQL_DATA_PATH}/data" \

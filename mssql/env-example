@@ -4,11 +4,11 @@ MSSQL_PID=Express
 MSSQL_AGENT_ENABLED=false # Express does not include SQL Server Agent.
 MSSQL_DATA_PATH=/var/data/mssql
 
-# Deployment
+# Deployment. SQL Server will not start unless this SA password is set.
+MSSQL_SA_PASSWORD=admin@Secret1
 # MSSQL_HOST=127.0.0.1
 # MSSQL_PORT=1433
 # MSSQL_USER=sa
-# MSSQL_SA_PASSWORD=admin@Secret1
 
 # Backup/Depploy Configuration
 # MSSQL_HOST=159.223.62.49
@@ -16,10 +16,17 @@ MSSQL_DATA_PATH=/var/data/mssql
 # MSSQL_USER=ts.demo
 # MSSQL_PASSWORD='T$Demo@Ts!2025D'
 
-MSSQL_HOST=db-dev
+MSSQL_HOST=localhost
 MSSQL_PORT=1433
 MSSQL_USER=sa
 MSSQL_PASSWORD=admin@Secret1
+
+# Linked server created by ./link-server.sh
+MSSQL_LINK_NAME=db-dev
+MSSQL_LINK_HOST=178.128.106.246
+MSSQL_LINK_PORT=1433
+MSSQL_LINK_USER=sa
+MSSQL_LINK_PASSWORD=admin@Secret1
 
 # Download the .bak that SQL Server writes on MSSQL_HOST.
 MSSQL_SSH_PORT=22

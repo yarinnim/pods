@@ -4,7 +4,9 @@ services:
       - ./tmp:/tmp
       - ./supervisord.conf:/etc/supervisord.conf:ro
       - ./supervisor.d/worker.ini:/etc/supervisor.d/worker.ini:ro
+      - ./supervisor.d/reverb.ini:/etc/supervisor.d/reverb.ini:ro
       - ./worker-entrypoint.sh:/usr/local/bin/worker-entrypoint:ro
+      - ./reverb-entrypoint.sh:/usr/local/bin/reverb-entrypoint:ro
       - ./php/conf.d/zz-app.ini:/usr/local/etc/php/conf.d/zz-app.ini:ro
       - .:/var/www
       - .env:/var/www/.env
